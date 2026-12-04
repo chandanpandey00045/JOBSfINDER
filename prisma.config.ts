@@ -1,0 +1,9 @@
+import "dotenv/config";
+import { defineConfig } from "prisma/config";
+
+export default defineConfig({
+  schema: "prisma/schema.prisma",
+  migrations: { path: "prisma/migrations" },
+  // Use Neon’s direct connection for migrations when provided; pooled URL is the fallback.
+  datasource: { url: process.env.DIRECT_URL || process.env.DATABASE_URL || "postgresql://user:password@127.0.0.1:5432/jobpilot" },
+});
